@@ -1,0 +1,14 @@
+@base = http://127.0.0.1:5090
+@demoKey = local-sample-key-replace-me
+
+GET {{base}}/health
+
+###
+POST {{base}}/api/triage
+Content-Type: application/json
+X-Api-Key: {{demoKey}}
+
+{
+  "subject": "Login failed",
+  "description": "User demo@example.com cannot sign in after receiving HTTP 401."
+}
