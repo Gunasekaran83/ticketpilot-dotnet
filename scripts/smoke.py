@@ -27,7 +27,7 @@ def run(use_model, model_port):
     env.update({"ASPNETCORE_URLS":base, "Triage__ApiKey":key,
                 "Triage__UseOllama":str(use_model).lower(), "Triage__Model":"test-model",
                 "Triage__OllamaUrl":f"http://127.0.0.1:{model_port}/api/chat"})
-    p=subprocess.Popen(["dotnet",str(dll)],env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+    p=subprocess.Popen(["dotnet",str(dll)],env=env,cwd=root/"src/TicketPilot",stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     def post(payload, auth=True):
         headers={"Content-Type":"application/json"}
         if auth: headers["X-Api-Key"]=key
@@ -42,6 +42,9 @@ def run(use_model, model_port):
             except (OSError,urllib.error.URLError): pass
             time.sleep(.1)
         else: raise RuntimeError("TicketPilot did not start")
+        assert b"Ticket triage workspace" in urllib.request.urlopen(base+"/",timeout=3).read()
+        assert b"/api/triage" in urllib.request.urlopen(base+"/dashboard.js",timeout=3).read()
+        print("PASS: dashboard HTML and JavaScript served by the API")
         payload={"subject":"Sign in failed","description":"User test@example.com cannot sign in. password=example-secret"}
         assert post(payload,False)[0]==401
         assert post({"subject":"","description":"test"})[0]==400

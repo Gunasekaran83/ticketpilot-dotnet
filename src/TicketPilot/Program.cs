@@ -13,6 +13,9 @@ builder.Services.AddHttpClient<TriageEngine>().ConfigureHttpClient(c => c.Timeou
 builder.Services.AddSingleton(sp => sp.GetRequiredService<IOptions<TriageSettings>>().Value);
 var app = builder.Build();
 var settings = app.Services.GetRequiredService<TriageSettings>();
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
 app.MapGet("/health", () => Results.Ok(new { status = "ok", mode = settings.UseOllama ? "optional-local-model" : "rules" }));
 app.MapPost("/api/triage", async (HttpRequest req, Ticket ticket, TriageEngine engine, CancellationToken ct) =>
 {

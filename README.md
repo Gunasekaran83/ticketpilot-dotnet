@@ -71,6 +71,14 @@ Example result (reason may depend on wording):
 }
 ```
 
+## Interactive dashboard
+
+![Actual local dashboard with synthetic API test data](docs/dashboard.png)
+
+Start the .NET app using the local commands above, then open **http://127.0.0.1:5090/** in your browser. Enter the API key you configured for that instance. The dashboard uses the same-origin API and keeps the key only in the current tab's memory. No frontend build, CDN, subscription or additional dependency is required.
+
+Select a synthetic access, outage or billing ticket, then analyze it. Review the actual suggested priority/category, reason, provider and redaction count; the session history does not persist original ticket text. Clear history any time. No real tickets, no automated assignment or escalation. The API remains available independently of the dashboard.
+
 ## Optional local AI
 
 If you already have an Ollama server on your own machine and an installed model, opt in explicitly:
